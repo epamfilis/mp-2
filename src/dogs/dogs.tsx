@@ -32,9 +32,8 @@ export default function Dogs({data}:{data: Dog[]}) {
                         <DogBreed>{Dog.breed}</DogBreed>
                         <DogImage src={Dog.image} alt={Dog.breed}/>
                     </div>
-)
-
-}
-    </>
-)
+                )
+            }
+         </>
+        )
 }

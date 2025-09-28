@@ -25,18 +25,23 @@ export default function App() {
     useEffect(() => {
         async function fetchRandomDogs() {
             const dogs = [];
-            // Fetch 20 random dog images
+            // gets 20 random images
             for (let i = 0; i < 20; i++) {
                 try {
                     const response = await fetch("https://dog.ceo/api/breeds/image/random");
                     const dogData = await response.json();
 
-                    // Extract breed from image URL (e.g., "hound-afghan" from the URL)
+                    // takes dog breed from info in url
                     const imageUrl = dogData.message;
+
+                    // splits url text to get the breed name which is after "breeds"
                     const urlParts = imageUrl.split("/");
                     const breedRaw = urlParts[urlParts.indexOf("breeds") + 1];
+                    // splits from the hyphen in dog breed in url if there is one
                     const breedSplit = breedRaw.split("-")
                     let breed = breedSplit[0];
+                    // This is so if the dog breed only has one name it does not say undefined
+                    // Its just checking is breedSplit has multiple words before setting the breed name
                     if (breedSplit.length == 1) {
                         breed = breedSplit[0];
                     }
